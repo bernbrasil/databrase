@@ -1,0 +1,30 @@
+---
+name: INPE PRODES / DETER
+shortName: PRODES
+description: Monitoramento por satélite do desmatamento na Amazônia (PRODES anual e DETER em tempo quase-real).
+publisher:
+  name: INPE
+  type: public
+  url: http://terrabrasilis.dpi.inpe.br
+themes: [meio-ambiente]
+formats: [dump, web, api]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: http://terrabrasilis.dpi.inpe.br
+    label: TerraBrasilis
+  - kind: dump
+    url: http://www.obt.inpe.br/OBT/assuntos/programas/amazonia/prodes
+relations:
+  - target: ibge-malhas
+    kind: complements
+status: active
+featured: true
+tags: [desmatamento, amazonia, satelite, prodes, deter]
+---
+
+O **PRODES** é a taxa oficial de desmatamento anual da Amazônia Legal (agosto-julho). O **DETER**
+detecta alertas em tempo quase-real (10-15 dias).
+
+Geometrias em Shapefile/GeoJSON disponíveis no TerraBrasilis.

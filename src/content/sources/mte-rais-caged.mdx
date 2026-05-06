@@ -1,0 +1,37 @@
+---
+name: MTE RAIS / Novo CAGED
+shortName: RAIS/CAGED
+description: Relação Anual de Informações Sociais (RAIS) e Cadastro Geral de Empregados e Desempregados (Novo CAGED) — vínculos formais de trabalho no Brasil.
+publisher:
+  name: Ministério do Trabalho e Emprego
+  type: public
+  url: https://www.gov.br/trabalho-e-emprego/
+themes: [trabalho, empresas]
+formats: [dump, web]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: municipal
+endpoints:
+  - kind: dump
+    url: https://pdet.mte.gov.br/microdados-rais-e-caged
+    label: Microdados RAIS/CAGED
+  - kind: web
+    url: http://bi.mte.gov.br/bgcaged/
+    label: BI CAGED
+relations:
+  - target: ibge-pnad-continua
+    kind: complements
+  - target: receita-cnpj
+    kind: complements
+  - target: portal-transparencia
+    kind: complements
+status: active
+featured: true
+tags: [emprego, vinculos, salarios, formal]
+---
+
+O par **RAIS / Novo CAGED** é o registro administrativo do mercado de trabalho formal — toda
+contratação e demissão CLT deveria estar aqui.
+
+A RAIS sai anualmente com snapshot de 31/dez; o Novo CAGED é mensal com fluxo de admissões/desligamentos.

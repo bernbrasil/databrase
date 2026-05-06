@@ -1,0 +1,41 @@
+---
+name: IBGE Censo Demográfico
+shortName: Censo
+description: Pesquisa decenal que recenseia toda a população brasileira, com microdados, agregados e malhas territoriais.
+publisher:
+  name: IBGE
+  type: public
+  url: https://censo2022.ibge.gov.br
+themes: [demografia]
+formats: [dump, web, api]
+license: open
+updateFrequency: yearly
+coverage:
+  geographic: national
+  temporal:
+    from: 1872
+    to: 2022
+endpoints:
+  - kind: web
+    url: https://censo2022.ibge.gov.br
+    label: Portal Censo 2022
+  - kind: dump
+    url: https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html
+    label: Microdados Censo 2022
+relations:
+  - target: ibge-sidra
+    kind: feeds
+  - target: ibge-malhas
+    kind: complements
+  - target: datasus-tabnet
+    kind: complements
+status: active
+featured: true
+tags: [populacao, censo, microdados]
+---
+
+O **Censo Demográfico** é a fotografia mais detalhada da população brasileira: idade, sexo, raça,
+renda, educação, deficiência, mobilidade, religião, e muito mais — até o nível de setor censitário.
+
+A versão de 2022 é a primeira após 12 anos (a de 2020 foi adiada pela pandemia) e está sendo
+divulgada em ondas ao longo de 2023-2025.

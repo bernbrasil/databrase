@@ -1,0 +1,39 @@
+---
+name: IBGE PNAD Contínua
+shortName: PNADC
+description: Pesquisa Nacional por Amostra de Domicílios Contínua — principal fonte de indicadores trimestrais e mensais do mercado de trabalho brasileiro.
+publisher:
+  name: IBGE
+  type: public
+  url: https://www.ibge.gov.br/estatisticas/sociais/trabalho.html
+themes: [trabalho, demografia]
+formats: [dump, api, web]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: national
+  temporal:
+    from: 2012
+    to: present
+endpoints:
+  - kind: web
+    url: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9171-pesquisa-nacional-por-amostra-de-domicilios-continua-mensal.html
+  - kind: dump
+    url: https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html
+    label: Microdados trimestrais
+relations:
+  - target: ibge-sidra
+    kind: feeds
+  - target: mte-rais-caged
+    kind: complements
+  - target: ibge-censo
+    kind: complements
+status: active
+featured: true
+tags: [desemprego, trabalho, pnad]
+---
+
+A **PNAD Contínua** é a sucessora da PNAD anual e da PME — divulga taxa de desocupação mensal
+(rolling 3 meses), além de detalhamento trimestral por setor, ocupação, raça, sexo e região.
+
+É a base oficial para a **taxa de desemprego do Brasil**.

@@ -1,0 +1,33 @@
+---
+name: Portal Brasileiro de Dados Abertos
+shortName: dados.gov.br
+description: Catálogo federal de datasets de todos os órgãos da União, agregando metadados via CKAN.
+publisher:
+  name: Governo Federal
+  type: public
+  url: https://dados.gov.br
+themes: [governo]
+formats: [api, web]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://dados.gov.br
+  - kind: api
+    url: https://dados.gov.br/api/3/
+    label: API CKAN
+relations:
+  - target: portal-transparencia
+    kind: aggregates
+  - target: aneel-dados-abertos
+    kind: aggregates
+  - target: anatel-dados-abertos
+    kind: aggregates
+  - target: tcu-dados-abertos
+    kind: aggregates
+status: active
+tags: [ckan, federal, agregador]
+---
+
+O **dados.gov.br** é o catálogo federativo — funciona como discovery layer sobre os portais
+individuais de cada órgão. Útil para encontrar datasets pouco conhecidos.

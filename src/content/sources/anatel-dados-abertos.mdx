@@ -1,0 +1,26 @@
+---
+name: ANATEL Dados Abertos
+shortName: ANATEL
+description: Acessos de telefonia móvel, fixa, banda larga e TV por assinatura, qualidade de serviço e cobertura por município.
+publisher:
+  name: ANATEL
+  type: public
+  url: https://informacoes.anatel.gov.br/paineis/
+themes: [empresas, governo]
+formats: [web, dump, api]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://informacoes.anatel.gov.br/paineis/
+  - kind: dump
+    url: https://www.gov.br/anatel/pt-br/dados-abertos
+relations:
+  - target: ibge-censo
+    kind: complements
+status: active
+tags: [telecom, banda-larga, telefonia, cobertura]
+---
+
+A **ANATEL** publica painéis com acessos por operadora e tecnologia (3G/4G/5G) por município,
+além de qualidade de serviço (latência, packet loss).

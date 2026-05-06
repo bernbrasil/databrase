@@ -1,0 +1,28 @@
+---
+name: Índice FipeZAP
+shortName: FipeZAP
+description: Índice mensal de preços de imóveis em ~50 cidades brasileiras, calculado a partir de anúncios da plataforma ZAP em parceria com a FIPE.
+publisher:
+  name: FIPE / Grupo OLX
+  type: mixed
+  url: https://www.fipezap.com.br
+themes: [economia, empresas]
+formats: [report, web]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://www.fipezap.com.br
+relations:
+  - target: fipe-indices
+    kind: derives_from
+  - target: ibge-sidra
+    kind: complements
+status: active
+tags: [imoveis, real-estate, fipezap, alugueis]
+---
+
+O **FipeZAP** é o benchmark mais usado para preços de venda e locação de imóveis residenciais
+e comerciais no Brasil.
+
+PDFs mensais são livres; séries históricas estruturadas são pagas.

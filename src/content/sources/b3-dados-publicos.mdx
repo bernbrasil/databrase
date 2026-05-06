@@ -1,0 +1,31 @@
+---
+name: B3 Dados Públicos de Mercado
+shortName: B3
+description: Cotações históricas, índices (Ibovespa, IBrX, ICON), composição, negociações de tesouro direto e derivativos da bolsa brasileira.
+publisher:
+  name: B3
+  type: private
+  url: https://www.b3.com.br
+themes: [empresas, economia]
+formats: [dump, web]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://www.b3.com.br/pt_br/market-data-e-indices/
+  - kind: dump
+    url: https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/
+    label: Séries históricas (COTAHIST)
+relations:
+  - target: cvm-dados-abertos
+    kind: complements
+  - target: anbima-indices
+    kind: complements
+  - target: bcb-sgs
+    kind: complements
+status: active
+tags: [bolsa, ibov, acoes, cotacoes]
+---
+
+A **B3** disponibiliza arquivos COTAHIST diários e anuais com fechamento de todos os ativos. Os
+índices de mercado (Ibovespa, IBrX-100, ICON, IDIV) têm composição publicada trimestralmente.

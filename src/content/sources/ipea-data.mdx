@@ -1,0 +1,37 @@
+---
+name: IpeaData
+shortName: IpeaData
+description: Base de séries temporais e dados regionais do IPEA, agregando indicadores macroeconômicos, sociais e regionais de múltiplas fontes oficiais.
+publisher:
+  name: IPEA
+  type: public
+  url: https://www.ipea.gov.br
+themes: [economia, governo, demografia]
+formats: [api, web]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: regional
+endpoints:
+  - kind: api
+    url: http://ipeadata.gov.br/api/odata4/
+    label: API OData
+    auth: none
+  - kind: web
+    url: http://www.ipeadata.gov.br
+relations:
+  - target: bcb-sgs
+    kind: aggregates
+  - target: ibge-sidra
+    kind: aggregates
+  - target: tcu-dados-abertos
+    kind: complements
+status: active
+tags: [series-temporais, regional, macro]
+---
+
+O **IpeaData** consolida séries do BCB, IBGE, FGV, TCU e outros em uma interface unificada com
+desagregação geográfica até o nível municipal.
+
+Útil quando você precisa de séries longas, históricas, normalizadas — o IPEA cuida de quebras
+metodológicas e harmonização.

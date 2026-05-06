@@ -1,0 +1,29 @@
+---
+name: TCU Dados Abertos
+shortName: TCU
+description: Acórdãos, fiscalizações, jurisprudência e cadastro de inabilitados/inidôneos do Tribunal de Contas da União.
+publisher:
+  name: Tribunal de Contas da União
+  type: public
+  url: https://portal.tcu.gov.br
+themes: [governo]
+formats: [api, web, dump]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: api
+    url: https://contas.tcu.gov.br/ords/
+    label: API ORDS (Oracle REST)
+  - kind: web
+    url: https://portal.tcu.gov.br/dados-abertos.htm
+relations:
+  - target: portal-transparencia
+    kind: complements
+  - target: receita-cnpj
+    kind: references
+status: active
+tags: [tcu, acordaos, inabilitados, ceis]
+---
+
+O **TCU** publica seu acervo de jurisprudência e listas de empresas/pessoas inabilitadas.
+Útil para due diligence e compliance público.

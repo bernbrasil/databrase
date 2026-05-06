@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-serif/400.css";
+@import "@fontsource/ibm-plex-serif/500.css";
+@import "@fontsource/ibm-plex-serif/600.css";
+@import "@fontsource/ibm-plex-serif/400-italic.css";
+@import "@fontsource/ibm-plex-serif/500-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --color-bg: #0a0a0a;
+  --color-bg-subtle: #111113;
+  --color-bg-elevated: #16161a;
+  --color-bg-overlay: #1c1c21;
+  --color-border: #1f1f23;
+  --color-border-strong: #2a2a30;
+  --color-fg: #ededed;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-accent: #3ecf8e;
+  --color-accent-hover: #4ade80;
+  --color-accent-subtle: rgba(62, 207, 142, 0.12);
+  --color-brand: #facc15;
+  --color-public: #3ecf8e;
+  --color-private: #c084fc;
+  --color-mixed: #facc15;
+
+  --color-relation-derives: #3ecf8e;
+  --color-relation-feeds: #60a5fa;
+  --color-relation-aggregates: #c084fc;
+  --color-relation-references: #f59e0b;
+  --color-relation-complements: #ec4899;
+
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  /* ss01/cv11 = stylistic single-storey a/g (Plex Sans) · liga/calt = ligatures + contextual alternates */
+  font-feature-settings: "ss01", "cv11", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Plex Serif (titles) — enable discretionary ligatures (e.g. ct, st in italic) */
+h1, h2, h3 {
+  font-feature-settings: "liga", "dlig", "calt";
+}
+
+/* Plex Mono (code) — keep standard ligatures only; no discretionary */
+code, pre, kbd, samp, .font-mono {
+  font-feature-settings: "liga", "calt";
+  font-variant-ligatures: contextual;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(62, 207, 142, 0.06),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(192, 132, 252, 0.04),
+      transparent 60%
+    ),
+    var(--color-bg);
+}
+
+::selection {
+  background: var(--color-accent-subtle);
+  color: var(--color-fg);
+}
+
+/* Typography defaults — Plex Serif on h1/h2/h3, Plex Sans on text, Plex Mono on code & overlines */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-fg);
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-subtle);
+}
+
+/* Subtle grid background for hero sections */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hero starfield — estrelas em constelações da bandeira do BR */
+@keyframes twinkle {
+  0%, 100% { opacity: var(--star-min, 0.5); }
+  50% { opacity: var(--star-max, 0.95); }
+}
+
+.starfield .star {
+  fill: var(--color-fg);
+  opacity: var(--star-min, 0.5);
+  animation: twinkle var(--duration, 5500ms) ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+  filter: drop-shadow(0 0 1.2px rgba(237, 237, 237, 0.45));
+}
+
+.starfield .star--bright {
+  fill: #ffffff;
+  --star-min: 0.65;
+  --star-max: 1;
+  filter: drop-shadow(0 0 2.2px rgba(255, 255, 255, 0.7));
+}
+
+.starfield .star--dim {
+  fill: var(--color-fg-muted);
+  --star-min: 0.3;
+  --star-max: 0.65;
+  filter: drop-shadow(0 0 0.8px rgba(161, 161, 170, 0.35));
+}
+
+.starfield .star--accent {
+  fill: var(--color-accent);
+  --star-min: 0.7;
+  --star-max: 1;
+  filter:
+    drop-shadow(0 0 2px rgba(62, 207, 142, 0.7))
+    drop-shadow(0 0 4px rgba(62, 207, 142, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield .star {
+    animation: none;
+    opacity: var(--star-min, 0.6);
+  }
+}
+
+/* Card hover lift */
+.card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease,
+    background 120ms ease;
+}
+.card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-overlay);
+}
+
+/* Pagefind UI customization */
+:root {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--color-accent);
+  --pagefind-ui-text: var(--color-fg);
+  --pagefind-ui-background: var(--color-bg-elevated);
+  --pagefind-ui-border: var(--color-border);
+  --pagefind-ui-tag: var(--color-bg-subtle);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0.5rem;
+  --pagefind-ui-font: var(--font-sans);
+}
+
+/* Code block styling */
+pre {
+  background: var(--color-bg-subtle) !important;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+:not(pre) > code {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding: 0.0625rem 0.375rem;
+  font-size: 0.8125em;
+  color: var(--color-accent);
+}
+
+/* Prose tweaks for MDX content */
+.prose {
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  max-width: 68ch;
+}
+.prose p {
+  margin: 1em 0;
+  color: var(--color-fg-muted);
+}
+.prose h2 {
+  margin: 2em 0 0.75em;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.125rem;
+}
+.prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose a:hover {
+  color: var(--color-accent-hover);
+}
+.prose ul,
+.prose ol {
+  margin: 1em 0;
+  padding-left: 1.25em;
+  color: var(--color-fg-muted);
+}
+.prose li {
+  margin: 0.25em 0;
+}
+.prose ul.principles {
+  list-style: none;
+  padding-left: 0;
+}
+.prose ul.principles li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin: 0.5em 0;
+}
+.prose ul.principles li svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 0.25em;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2em 0;
+}

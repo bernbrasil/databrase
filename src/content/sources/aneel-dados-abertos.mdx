@@ -1,0 +1,27 @@
+---
+name: ANEEL Dados Abertos
+shortName: ANEEL
+description: Geração e consumo de energia elétrica, tarifas, agentes, geração distribuída, indicadores de qualidade (DEC/FEC).
+publisher:
+  name: ANEEL
+  type: public
+  url: https://dadosabertos.aneel.gov.br
+themes: [energia]
+formats: [web, dump, api]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://dadosabertos.aneel.gov.br
+  - kind: api
+    url: https://dadosabertos.aneel.gov.br/api/3/action/
+    label: API CKAN
+relations:
+  - target: anp-dados-abertos
+    kind: complements
+status: active
+tags: [energia, tarifa, geracao-distribuida, geracao]
+---
+
+Plataforma CKAN com datasets para tudo que envolve o setor elétrico — capacidade instalada por
+empreendimento, geração distribuída por UF, tarifa homologada, leilões.

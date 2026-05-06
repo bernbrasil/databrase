@@ -1,0 +1,33 @@
+---
+interface Props {
+  tone?: 'default' | 'accent' | 'public' | 'private' | 'mixed' | 'mono';
+  size?: 'sm' | 'md';
+  uppercase?: boolean;
+  class?: string;
+}
+
+const { tone = 'default', size = 'sm', uppercase = false, class: cls = '' } = Astro.props;
+
+const toneClasses: Record<string, string> = {
+  default: 'border-[var(--color-border)] text-[var(--color-fg-muted)] bg-[var(--color-bg-subtle)]',
+  accent: 'border-[var(--color-accent)]/30 text-[var(--color-accent)] bg-[var(--color-accent-subtle)]',
+  public: 'border-[var(--color-public)]/25 text-[var(--color-public)] bg-[var(--color-public)]/8',
+  private: 'border-[var(--color-private)]/25 text-[var(--color-private)] bg-[var(--color-private)]/8',
+  mixed: 'border-[var(--color-mixed)]/25 text-[var(--color-mixed)] bg-[var(--color-mixed)]/8',
+  mono: 'border-[var(--color-border)] text-[var(--color-fg)] bg-[var(--color-bg-elevated)]',
+};
+
+const sizeClasses = size === 'md' ? 'px-2.5 py-1 text-xs' : 'px-2 py-0.5 text-[10.5px]';
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1 rounded-md border font-mono leading-none',
+    sizeClasses,
+    toneClasses[tone],
+    uppercase && 'uppercase tracking-wider',
+    cls,
+  ]}
+>
+  <slot />
+</span>

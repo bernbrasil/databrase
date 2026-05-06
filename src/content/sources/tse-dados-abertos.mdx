@@ -1,0 +1,31 @@
+---
+name: TSE Dados Abertos
+shortName: TSE
+description: Resultados eleitorais por seção, candidaturas, prestação de contas, doações de campanha e dados do eleitorado.
+publisher:
+  name: Tribunal Superior Eleitoral
+  type: public
+  url: https://dadosabertos.tse.jus.br
+themes: [eleicoes, governo]
+formats: [dump, web]
+license: open
+updateFrequency: irregular
+coverage:
+  geographic: municipal
+endpoints:
+  - kind: web
+    url: https://dadosabertos.tse.jus.br
+  - kind: dump
+    url: https://cdn.tse.jus.br/estatistica/sead/odsele/
+    label: CDN com dumps históricos
+relations:
+  - target: receita-cnpj
+    kind: references
+  - target: portal-transparencia
+    kind: complements
+status: active
+tags: [eleicoes, candidaturas, urna, votacao]
+---
+
+Resultados oficiais por **boletim de urna**, em CSV compactado por estado, ano e turno.
+Inclui prestação de contas de campanha (doadores, fornecedores, despesas).

@@ -1,0 +1,33 @@
+---
+name: INEP Microdados Educacionais
+shortName: INEP
+description: Microdados de Censo Escolar, ENEM, ENADE, Educação Superior, IDEB, Saeb e outras avaliações educacionais.
+publisher:
+  name: INEP
+  type: public
+  url: https://www.gov.br/inep/
+themes: [educacao]
+formats: [dump, web]
+license: open
+updateFrequency: yearly
+coverage:
+  geographic: national
+endpoints:
+  - kind: dump
+    url: https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados
+    label: Microdados (CSV ZIP)
+  - kind: web
+    url: https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores
+relations:
+  - target: ibge-censo
+    kind: complements
+  - target: portal-transparencia
+    kind: complements
+status: active
+tags: [enem, censo-escolar, ideb, educacao]
+---
+
+Os microdados do **INEP** são o padrão-ouro para análise educacional no Brasil. O Censo Escolar
+sai anualmente em maio/junho com cobertura de toda escola de educação básica do país.
+
+ENEM e ENADE têm microdados anonimizados — ideais para estudos de desempenho.

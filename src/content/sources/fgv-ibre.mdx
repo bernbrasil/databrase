@@ -1,0 +1,30 @@
+---
+name: FGV IBRE — Sondagens e Conjuntura
+shortName: FGV IBRE
+description: Sondagens empresariais e do consumidor, índices de confiança (ICE, ICC, ICI), monitor do PIB e estudos de conjuntura econômica.
+publisher:
+  name: FGV IBRE
+  type: private
+  url: https://portalibre.fgv.br
+themes: [economia, empresas]
+formats: [report, web]
+license: paid
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://portalibre.fgv.br
+relations:
+  - target: fgv-igpm
+    kind: feeds
+  - target: bcb-sgs
+    kind: complements
+  - target: ibge-sidra
+    kind: complements
+status: active
+tags: [confianca, sondagens, conjuntura, pib]
+---
+
+O **IBRE** publica os índices de confiança mensais (Indústria, Comércio, Serviços, Construção,
+Consumidor) que são leading indicators frequentemente citados.
+
+Boa parte do conteúdo é livre via Carta IBRE; bases completas são pagas.

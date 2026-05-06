@@ -1,0 +1,26 @@
+---
+name: ANP Dados Abertos
+shortName: ANP
+description: Preços de combustíveis, produção de petróleo e gás, importações/exportações, postos revendedores.
+publisher:
+  name: ANP
+  type: public
+  url: https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos
+themes: [energia, comercio-exterior]
+formats: [dump, web]
+license: open
+updateFrequency: weekly
+endpoints:
+  - kind: web
+    url: https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos
+relations:
+  - target: aneel-dados-abertos
+    kind: complements
+  - target: comex-stat
+    kind: complements
+status: active
+tags: [combustiveis, gasolina, etanol, petroleo, gas]
+---
+
+A pesquisa semanal de **preços de combustíveis** da ANP é a referência de varejo. Inclui também
+produção de petróleo e gás natural por bacia/campo.

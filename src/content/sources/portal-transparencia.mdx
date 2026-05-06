@@ -1,0 +1,35 @@
+---
+name: Portal da Transparência
+shortName: Transparência
+description: Gastos públicos federais — execução orçamentária, servidores, viagens, cartões corporativos, convênios, sanções e benefícios sociais.
+publisher:
+  name: CGU
+  type: public
+  url: https://portaldatransparencia.gov.br
+themes: [governo]
+formats: [web, dump, api]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://portaldatransparencia.gov.br
+  - kind: api
+    url: https://api.portaldatransparencia.gov.br/swagger-ui/
+    label: API REST
+    auth: apiKey
+  - kind: dump
+    url: https://portaldatransparencia.gov.br/download-de-dados
+relations:
+  - target: tcu-dados-abertos
+    kind: complements
+  - target: receita-cnpj
+    kind: references
+status: active
+featured: true
+tags: [transparencia, orcamento, servidores, gastos, bolsa-familia]
+---
+
+Hub canônico para qualquer análise de gasto público federal. Tem desde quem viajou de avião com
+diária paga ao saldo do Bolsa Família por município.
+
+API REST exige cabeçalho `chave-api-dados`.

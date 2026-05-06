@@ -1,0 +1,31 @@
+---
+name: ComexStat (MDIC)
+shortName: ComexStat
+description: Estatísticas oficiais de comércio exterior brasileiro — exportação e importação por NCM, país, UF e via.
+publisher:
+  name: MDIC / SECEX
+  type: public
+  url: https://comexstat.mdic.gov.br
+themes: [comercio-exterior, economia]
+formats: [api, web, dump]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://comexstat.mdic.gov.br
+  - kind: api
+    url: https://api.comexstat.mdic.gov.br
+    label: API ComexStat
+  - kind: dump
+    url: https://www.gov.br/produtividade-e-comercio-exterior/pt-br/assuntos/comercio-exterior/estatisticas
+relations:
+  - target: receita-cnpj
+    kind: complements
+  - target: anp-dados-abertos
+    kind: complements
+status: active
+tags: [exportacao, importacao, ncm, comercio-exterior]
+---
+
+O **ComexStat** é a fonte oficial das exportações e importações brasileiras. Dados por NCM
+(8 dígitos) com FOB em USD, peso, país de destino/origem e UF.

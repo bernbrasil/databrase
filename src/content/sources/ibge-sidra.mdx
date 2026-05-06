@@ -1,0 +1,54 @@
+---
+name: IBGE SIDRA
+shortName: SIDRA
+description: Sistema IBGE de Recuperação Automática — interface web e API que dá acesso ao acervo de pesquisas estatísticas do IBGE em formato tabular.
+publisher:
+  name: IBGE
+  type: public
+  url: https://www.ibge.gov.br
+themes: [economia, demografia]
+formats: [api, web, dump]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: national
+  temporal:
+    from: 1980
+    to: present
+endpoints:
+  - kind: api
+    url: https://apisidra.ibge.gov.br/home
+    label: API SIDRA (REST)
+    auth: none
+  - kind: web
+    url: https://sidra.ibge.gov.br
+    label: Portal SIDRA
+relations:
+  - target: ibge-censo
+    kind: aggregates
+  - target: ibge-pnad-continua
+    kind: aggregates
+  - target: bcb-sgs
+    kind: complements
+status: active
+featured: true
+tags: [ipca, pib, populacao]
+---
+
+O **SIDRA** é a porta de entrada para a maioria das pesquisas estatísticas do IBGE: PIB, IPCA, INPC,
+PNAD, Censo Demográfico, Censo Agropecuário, Pesquisa Mensal de Comércio, e muitas outras.
+
+## Por que importa
+
+É a fonte de referência para **todas as variáveis macroeconômicas e demográficas oficiais** do Brasil.
+A maior parte do que você vê em jornal sobre inflação, desemprego ou crescimento sai daqui.
+
+## Acesso
+
+A API REST aceita requisições do tipo:
+
+```
+https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all
+```
+
+onde `t` = tabela, `n` = nível geográfico, `v` = variável e `p` = período.

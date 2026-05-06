@@ -1,0 +1,29 @@
+---
+name: INMET Banco de Dados Meteorológicos
+shortName: INMET
+description: Estações meteorológicas convencionais e automáticas — temperatura, precipitação, umidade, vento, pressão e radiação.
+publisher:
+  name: INMET
+  type: public
+  url: https://bdmep.inmet.gov.br
+themes: [meio-ambiente]
+formats: [api, web, dump]
+license: open
+updateFrequency: daily
+coverage:
+  geographic: national
+endpoints:
+  - kind: api
+    url: https://apitempo.inmet.gov.br
+    label: API Tempo
+  - kind: web
+    url: https://bdmep.inmet.gov.br
+relations:
+  - target: ana-hidroweb
+    kind: complements
+status: active
+tags: [clima, tempo, temperatura, chuva]
+---
+
+O **BDMEP** é o repositório oficial das estações do INMET — séries históricas e dados em tempo
+quase-real das estações automáticas.

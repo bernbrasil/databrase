@@ -1,0 +1,33 @@
+---
+name: BCB Olinda (Open Data)
+shortName: Olinda
+description: Plataforma de dados abertos do Banco Central com APIs para câmbio, expectativas de mercado (Focus), conglomerados financeiros, IF.data e mais.
+publisher:
+  name: Banco Central do Brasil
+  type: public
+  url: https://dadosabertos.bcb.gov.br
+themes: [economia, governo]
+formats: [api, web]
+license: open
+updateFrequency: daily
+coverage:
+  geographic: national
+endpoints:
+  - kind: api
+    url: https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata
+    label: API OData (Expectativas Focus)
+    auth: none
+  - kind: web
+    url: https://dadosabertos.bcb.gov.br
+relations:
+  - target: bcb-sgs
+    kind: complements
+  - target: anbima-indices
+    kind: complements
+status: active
+tags: [focus, expectativas, cambio, ptax, conglomerados]
+---
+
+**Olinda** é o portal OData do BCB para datasets que não cabem em séries temporais simples:
+expectativas Focus desagregadas por instituição, PTAX intradiário, IF.data com balanços
+trimestrais de bancos, e cotações históricas.

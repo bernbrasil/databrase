@@ -1,0 +1,292 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SourceCard from '@/components/catalog/SourceCard.astro';
+import { FORMAT, PUBLISHER_TYPE } from '@/content.config';
+
+const sources = (await getCollection('sources')).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name, 'pt-BR'),
+);
+const themes = (await getCollection('themes')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const counts = {
+  all: sources.length,
+  byTheme: Object.fromEntries(
+    themes.map((t) => [
+      t.id,
+      sources.filter((s) => s.data.themes.some((tt) => tt.id === t.id)).length,
+    ]),
+  ),
+  byFormat: Object.fromEntries(
+    FORMAT.map((f) => [f, sources.filter((s) => s.data.formats.includes(f)).length]),
+  ),
+  byPublisher: Object.fromEntries(
+    PUBLISHER_TYPE.map((p) => [p, sources.filter((s) => s.data.publisher.type === p).length]),
+  ),
+};
+---
+
+<BaseLayout title="Catálogo · dataBRase">
+  <div class="mb-10">
+    <div class="eyebrow mb-2">catálogo</div>
+    <h1 class="font-serif text-3xl tracking-tight sm:text-4xl">
+      Todas as fontes indexadas
+    </h1>
+    <p class="mt-3 max-w-2xl text-[var(--color-fg-muted)]">
+      {sources.length} fontes oficiais brasileiras, organizadas por tema, formato e tipo de
+      publicador. Use a busca ou os filtros para refinar.
+    </p>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-[240px_1fr]">
+    <aside class="space-y-7">
+      <div>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar fontes..."
+          autocomplete="off"
+          class="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 font-mono text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-subtle)] focus:border-[var(--color-accent)] focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <h2 class="eyebrow mb-3">tema</h2>
+        <ul class="space-y-1.5 text-sm">
+          <li>
+            <button
+              data-filter="theme"
+              data-value=""
+              class="filter-btn flex w-full items-center justify-between rounded-md px-2 py-1 text-left text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)] data-[active=true]:bg-[var(--color-bg-elevated)] data-[active=true]:text-[var(--color-accent)]"
+              data-active="true"
+            >
+              <span>Todos</span>
+              <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">{counts.all}</span>
+            </button>
+          </li>
+          {themes.map((t) => (
+            <li>
+              <button
+                data-filter="theme"
+                data-value={t.id}
+                class="filter-btn flex w-full items-center justify-between rounded-md px-2 py-1 text-left text-[var(--color-fg-muted)] hover:bg-[var(--color-bg-elevated)] data-[active=true]:bg-[var(--color-bg-elevated)] data-[active=true]:text-[var(--color-accent)]"
+              >
+                <span class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full" style={`background:${t.data.color}`}></span>
+                  {t.data.name}
+                </span>
+                <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">
+                  {counts.byTheme[t.id]}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="eyebrow mb-3">formato</h2>
+        <ul class="flex flex-wrap gap-1.5">
+          {FORMAT.map((f) => (
+            <li>
+              <button
+                data-filter="format"
+                data-value={f}
+                class="filter-chip rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-border-strong)] data-[active=true]:border-[var(--color-accent)] data-[active=true]:text-[var(--color-accent)]"
+              >
+                {f}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="eyebrow mb-3">publicador</h2>
+        <ul class="flex flex-wrap gap-1.5">
+          {PUBLISHER_TYPE.map((p) => (
+            <li>
+              <button
+                data-filter="publisher"
+                data-value={p}
+                class="filter-chip rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-border-strong)] data-[active=true]:border-[var(--color-accent)] data-[active=true]:text-[var(--color-accent)]"
+              >
+                {p}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <button
+        id="reset-filters"
+        class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--color-fg-subtle)] hover:text-[var(--color-fg)]"
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        limpar filtros
+      </button>
+    </aside>
+
+    <section>
+      <div class="mb-4 flex items-center justify-between">
+        <p id="result-count" class="font-mono text-xs text-[var(--color-fg-muted)]">
+          {sources.length} fontes
+        </p>
+      </div>
+      <div id="catalog-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {sources.map((s) => (
+          <article
+            class="catalog-item"
+            data-themes={s.data.themes.map((t) => t.id).join(',')}
+            data-formats={s.data.formats.join(',')}
+            data-publisher={s.data.publisher.type}
+            data-name={s.data.name.toLowerCase()}
+            data-publisher-name={s.data.publisher.name.toLowerCase()}
+            data-tags={s.data.tags.join(' ').toLowerCase()}
+            data-description={s.data.description.toLowerCase()}
+          >
+            <SourceCard source={s} />
+          </article>
+        ))}
+      </div>
+      <p id="empty-state" class="hidden py-16 text-center text-[var(--color-fg-muted)]">
+        Nenhuma fonte corresponde aos filtros atuais.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const search = document.getElementById('search-input') as HTMLInputElement | null;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.catalog-item'));
+  const count = document.getElementById('result-count');
+  const empty = document.getElementById('empty-state');
+  const themeBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('button[data-filter="theme"]'),
+  );
+  const formatBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('button[data-filter="format"]'),
+  );
+  const publisherBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('button[data-filter="publisher"]'),
+  );
+
+  let activeTheme = '';
+  const activeFormats = new Set<string>();
+  const activePublishers = new Set<string>();
+  let query = '';
+
+  function syncURL() {
+    const params = new URLSearchParams();
+    if (activeTheme) params.set('theme', activeTheme);
+    if (activeFormats.size) params.set('format', [...activeFormats].join(','));
+    if (activePublishers.size) params.set('publisher', [...activePublishers].join(','));
+    if (query) params.set('q', query);
+    const qs = params.toString();
+    const newURL = qs ? `${location.pathname}?${qs}` : location.pathname;
+    history.replaceState(null, '', newURL);
+  }
+
+  function readURL() {
+    const params = new URLSearchParams(location.search);
+    activeTheme = params.get('theme') ?? '';
+    const fmt = params.get('format');
+    if (fmt) fmt.split(',').forEach((f) => activeFormats.add(f));
+    const pub = params.get('publisher');
+    if (pub) pub.split(',').forEach((p) => activePublishers.add(p));
+    query = params.get('q') ?? '';
+    if (search) search.value = query;
+  }
+
+  function refreshButtons() {
+    themeBtns.forEach((b) => {
+      b.dataset.active = b.dataset.value === activeTheme ? 'true' : 'false';
+    });
+    formatBtns.forEach((b) => {
+      b.dataset.active = activeFormats.has(b.dataset.value!) ? 'true' : 'false';
+    });
+    publisherBtns.forEach((b) => {
+      b.dataset.active = activePublishers.has(b.dataset.value!) ? 'true' : 'false';
+    });
+  }
+
+  function apply() {
+    let visible = 0;
+    for (const el of items) {
+      const themes = el.dataset.themes!.split(',');
+      const formats = el.dataset.formats!.split(',');
+      const publisher = el.dataset.publisher!;
+      const haystack = [
+        el.dataset.name,
+        el.dataset.publisherName,
+        el.dataset.tags,
+        el.dataset.description,
+      ].join(' ');
+
+      const matchTheme = !activeTheme || themes.includes(activeTheme);
+      const matchFormat = activeFormats.size === 0 || formats.some((f) => activeFormats.has(f));
+      const matchPub = activePublishers.size === 0 || activePublishers.has(publisher);
+      const matchQuery = !query || haystack.includes(query);
+      const ok = matchTheme && matchFormat && matchPub && matchQuery;
+      el.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    }
+    if (count) count.textContent = `${visible} fonte${visible === 1 ? '' : 's'}`;
+    if (empty) empty.classList.toggle('hidden', visible !== 0);
+    syncURL();
+  }
+
+  themeBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      activeTheme = b.dataset.value!;
+      refreshButtons();
+      apply();
+    }),
+  );
+  formatBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.value!;
+      activeFormats.has(v) ? activeFormats.delete(v) : activeFormats.add(v);
+      refreshButtons();
+      apply();
+    }),
+  );
+  publisherBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const v = b.dataset.value!;
+      activePublishers.has(v) ? activePublishers.delete(v) : activePublishers.add(v);
+      refreshButtons();
+      apply();
+    }),
+  );
+  search?.addEventListener('input', () => {
+    query = search.value.trim().toLowerCase();
+    apply();
+  });
+  document.getElementById('reset-filters')?.addEventListener('click', () => {
+    activeTheme = '';
+    activeFormats.clear();
+    activePublishers.clear();
+    query = '';
+    if (search) search.value = '';
+    refreshButtons();
+    apply();
+  });
+
+  // Keyboard: '/' focuses search
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+      e.preventDefault();
+      search?.focus();
+    }
+  });
+
+  readURL();
+  refreshButtons();
+  apply();
+</script>

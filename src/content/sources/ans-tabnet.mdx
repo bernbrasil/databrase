@@ -1,0 +1,28 @@
+---
+name: ANS TabNet (Saúde Suplementar)
+shortName: ANS
+description: Dados de operadoras de planos de saúde, beneficiários, reclamações e indicadores de saúde suplementar.
+publisher:
+  name: ANS
+  type: public
+  url: https://www.gov.br/ans/
+themes: [saude, empresas]
+formats: [web, dump, api]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: http://www.ans.gov.br/anstabnet/
+  - kind: dump
+    url: https://www.gov.br/ans/pt-br/acesso-a-informacao/dados-abertos
+relations:
+  - target: datasus-tabnet
+    kind: complements
+  - target: receita-cnpj
+    kind: complements
+status: active
+tags: [planos-saude, beneficiarios, operadoras]
+---
+
+A **ANS** publica dados detalhados sobre planos de saúde — número de beneficiários por operadora,
+município, tipo de plano, faixa etária, além de indicadores de qualidade (IDSS) e reclamações.

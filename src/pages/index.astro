@@ -1,0 +1,125 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SourceCard from '@/components/catalog/SourceCard.astro';
+import StarField from '@/components/hero/StarField.astro';
+import { withBase } from '@/lib/path';
+
+const sources = await getCollection('sources');
+const themes = await getCollection('themes');
+const featured = sources.filter((s) => s.data.featured).slice(0, 4);
+
+const totalSources = sources.length;
+const totalPublic = sources.filter((s) => s.data.publisher.type === 'public').length;
+const totalPrivate = sources.filter((s) => s.data.publisher.type === 'private').length;
+const totalMixed = sources.filter((s) => s.data.publisher.type === 'mixed').length;
+const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length, 0);
+---
+
+<BaseLayout fullBleed>
+  <section class="grid-bg relative overflow-hidden border-b border-[var(--color-border)]">
+    <StarField />
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-20 pb-24 lg:px-8 lg:pt-28 lg:pb-32">
+      <div class="eyebrow mb-5">v0.1 · catálogo aberto</div>
+
+      <h1 class="max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+        O atlas das bases de dados <span class="italic text-[var(--color-accent)]">oficiais</span> do Brasil.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)]">
+        Um hub navegável que indexa as principais fontes de dados públicas e privadas do país —
+        APIs, dumps, relatórios e portais — e mostra como elas se conectam.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a
+          href={withBase('/catalog')}
+          class="inline-flex items-center gap-2 rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-[var(--color-accent-hover)]"
+        >
+          Explorar catálogo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <a
+          href={withBase('/graph')}
+          class="inline-flex items-center gap-2 rounded-md border border-[var(--color-border-strong)] px-4 py-2 text-sm font-medium text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-elevated)]"
+        >
+          Ver grafo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-fg-muted)]" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+            <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+          </svg>
+        </a>
+      </div>
+
+      <dl class="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+        {[
+          { label: 'fontes indexadas', value: totalSources },
+          { label: 'públicas', value: totalPublic },
+          { label: 'privadas', value: totalPrivate },
+          { label: 'mistas', value: totalMixed },
+          { label: 'relações mapeadas', value: totalRelations },
+        ].map((s) => (
+          <div>
+            <dt class="eyebrow">{s.label}</dt>
+            <dd class="mt-1 font-serif text-3xl font-medium tabular-nums">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <div>
+        <div class="eyebrow mb-2">em destaque</div>
+        <h2 class="font-serif text-2xl">Fontes para começar</h2>
+      </div>
+      <a href={withBase('/catalog')} class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
+        ver todas
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    {featured.length > 0 ? (
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((s) => <SourceCard source={s} />)}
+      </div>
+    ) : (
+      <p class="text-sm text-[var(--color-fg-muted)]">Nenhuma fonte em destaque ainda.</p>
+    )}
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
+    <div class="mb-8">
+      <div class="eyebrow mb-2">temas</div>
+      <h2 class="font-serif text-2xl">Navegue por área</h2>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {themes
+        .sort((a, b) => a.data.order - b.data.order)
+        .map((t) => (
+          <a
+            href={withBase(`/themes/${t.id}`)}
+            class="group inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-sm transition-colors hover:border-[var(--color-border-strong)]"
+          >
+            <span
+              class="h-1.5 w-1.5 rounded-full"
+              style={`background:${t.data.color}`}
+            ></span>
+            <span class="text-[var(--color-fg)]">{t.data.name}</span>
+            <span class="font-mono text-[10px] text-[var(--color-fg-subtle)]">
+              {sources.filter((s) => s.data.themes.some((tt) => tt.id === t.id)).length}
+            </span>
+          </a>
+        ))}
+    </div>
+  </section>
+</BaseLayout>

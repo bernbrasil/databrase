@@ -1,0 +1,49 @@
+---
+name: BCB Sistema Gerenciador de Séries Temporais
+shortName: SGS
+description: Mais de 27 mil séries temporais econômicas e financeiras divulgadas pelo Banco Central do Brasil.
+publisher:
+  name: Banco Central do Brasil
+  type: public
+  url: https://www.bcb.gov.br
+themes: [economia]
+formats: [api, web]
+license: open
+updateFrequency: daily
+coverage:
+  geographic: national
+  temporal:
+    from: 1980
+    to: present
+endpoints:
+  - kind: api
+    url: https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados
+    label: API SGS (JSON/CSV)
+    auth: none
+  - kind: web
+    url: https://www3.bcb.gov.br/sgspub/
+    label: Portal SGS
+relations:
+  - target: bcb-olinda
+    kind: complements
+  - target: ibge-sidra
+    kind: complements
+  - target: anbima-indices
+    kind: complements
+status: active
+featured: true
+tags: [selic, cambio, juros, ipca, monetario]
+---
+
+O **SGS** é a fonte canônica para Selic, IPCA-15, taxa de câmbio diária, balanço de pagamentos,
+agregados monetários, IBC-Br, e centenas de outros indicadores macro.
+
+## Acesso direto
+
+Buscar a série 433 (IPCA mensal) em JSON:
+
+```
+https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json
+```
+
+Sem autenticação, rate limit generoso, ideal para dashboards.

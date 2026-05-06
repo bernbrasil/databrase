@@ -1,0 +1,38 @@
+---
+name: Receita Federal — Cadastro CNPJ
+shortName: CNPJ
+description: Cadastro Nacional da Pessoa Jurídica — todos os ~57 milhões de CNPJs ativos e inativos do Brasil em arquivos públicos mensais.
+publisher:
+  name: Receita Federal do Brasil
+  type: public
+  url: https://www.gov.br/receitafederal
+themes: [empresas, governo]
+formats: [dump, api]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: national
+endpoints:
+  - kind: dump
+    url: https://dadosabertos.rfb.gov.br/CNPJ/
+    label: Dumps mensais (CSV ZIP)
+  - kind: api
+    url: https://publica.cnpj.ws/cnpj/{cnpj}
+    label: API pública (terceiros)
+relations:
+  - target: portal-transparencia
+    kind: feeds
+  - target: comex-stat
+    kind: complements
+  - target: cvm-dados-abertos
+    kind: complements
+status: active
+featured: true
+tags: [cnpj, empresas, cadastro, socios]
+---
+
+Os dumps da Receita são a base de praticamente todo serviço que enriquece dados de PJ no Brasil
+(Serasa, Cortex, casdata, etc.). São ~30 GB compactados, divididos em empresas, estabelecimentos,
+sócios, simples e CNAEs.
+
+Atualização tipicamente no início de cada mês.

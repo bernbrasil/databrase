@@ -1,0 +1,5 @@
+name: Saúde
+description: Indicadores hospitalares, epidemiológicos, vacinação, SUS e saúde suplementar.
+color: "#ec4899"
+icon: heart-pulse
+order: 3

@@ -1,0 +1,32 @@
+---
+name: IBGE Malhas Territoriais
+shortName: Malhas
+description: Geometrias oficiais (shapefile, GeoJSON) de unidades da federação, municípios, distritos e setores censitários.
+publisher:
+  name: IBGE
+  type: public
+themes: [demografia, governo]
+formats: [dump, api]
+license: open
+updateFrequency: yearly
+coverage:
+  geographic: national
+endpoints:
+  - kind: web
+    url: https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html
+  - kind: api
+    url: https://servicodados.ibge.gov.br/api/v3/malhas
+    label: API de Malhas
+relations:
+  - target: ibge-censo
+    kind: complements
+  - target: ibge-sidra
+    kind: complements
+status: active
+tags: [shapefile, geojson, geo, mapas]
+---
+
+Geometrias oficiais para qualquer mapa que envolva o Brasil — UFs, municípios, mesorregiões,
+microrregiões, regiões metropolitanas, e até setores censitários.
+
+Disponível como Shapefile, GeoJSON e via API REST com geometrias on-demand.

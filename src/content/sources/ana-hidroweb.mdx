@@ -1,0 +1,27 @@
+---
+name: ANA HidroWeb
+shortName: HidroWeb
+description: Dados hidrometeorológicos — vazão, nível e qualidade da água em estações de toda a rede hidrográfica brasileira.
+publisher:
+  name: ANA
+  type: public
+  url: https://www.snirh.gov.br/hidroweb
+themes: [meio-ambiente]
+formats: [web, api, dump]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://www.snirh.gov.br/hidroweb/
+  - kind: api
+    url: https://www.ana.gov.br/sar0/Telemetria
+    label: SAR (telemetria)
+relations:
+  - target: inmet-bdmep
+    kind: complements
+status: active
+tags: [agua, vazao, hidrografia, reservatorios]
+---
+
+A **HidroWeb** é a base oficial para hidrologia — vazão de rios, nível de reservatórios, qualidade
+da água e séries de longo prazo.

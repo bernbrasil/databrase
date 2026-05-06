@@ -1,0 +1,5 @@
+name: Eleições
+description: Resultados eleitorais, candidaturas, financiamento de campanha e prestação de contas.
+color: "#a78bfa"
+icon: vote
+order: 7

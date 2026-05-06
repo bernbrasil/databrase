@@ -1,0 +1,31 @@
+---
+name: CVM Dados Abertos
+shortName: CVM
+description: Demonstrações financeiras de companhias abertas, fundos de investimento, FIDC, fatos relevantes e cadastros de participantes do mercado.
+publisher:
+  name: CVM
+  type: public
+  url: https://dados.cvm.gov.br
+themes: [empresas, economia]
+formats: [dump, web]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://dados.cvm.gov.br/dados/
+  - kind: dump
+    url: https://dados.cvm.gov.br/dados/CIA_ABERTA/
+    label: Dumps de companhias abertas
+relations:
+  - target: b3-dados-publicos
+    kind: complements
+  - target: anbima-indices
+    kind: complements
+  - target: receita-cnpj
+    kind: references
+status: active
+tags: [companhias-abertas, fundos, dre, balanco]
+---
+
+A **CVM** publica DFP, ITR, DFs anuais e trimestrais de todas as companhias abertas, junto com
+cadastros de fundos de investimento e FIDCs.

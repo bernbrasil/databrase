@@ -1,0 +1,30 @@
+---
+name: FGV IGP-M
+shortName: IGP-M
+description: Índice Geral de Preços do Mercado calculado mensalmente pela FGV — referência clássica para reajustes de aluguel e contratos.
+publisher:
+  name: FGV IBRE
+  type: private
+  url: https://portalibre.fgv.br
+themes: [economia]
+formats: [web, report]
+license: paid
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://portalibre.fgv.br/igp
+relations:
+  - target: bcb-sgs
+    kind: feeds
+  - target: ibge-sidra
+    kind: complements
+  - target: fgv-ibre
+    kind: derives_from
+status: active
+tags: [inflacao, igpm, alugueis, ipa]
+---
+
+O **IGP-M** é a média ponderada do IPA (60%), IPC (30%) e INCC (10%), calculados pela FGV/IBRE.
+
+A série completa também é redistribuída pelo BCB SGS (código 189), portanto o acesso pode ser
+feito via API pública.

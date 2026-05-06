@@ -1,0 +1,37 @@
+---
+name: DATASUS TabNet
+shortName: TabNet
+description: Sistema de tabulação dos dados de saúde do SUS — internações (SIH), procedimentos ambulatoriais (SIA), nascimentos (SINASC), óbitos (SIM), e muito mais.
+publisher:
+  name: Ministério da Saúde / DATASUS
+  type: public
+  url: https://datasus.saude.gov.br
+themes: [saude, demografia]
+formats: [web, dump]
+license: open
+updateFrequency: monthly
+coverage:
+  geographic: municipal
+endpoints:
+  - kind: web
+    url: http://tabnet.datasus.gov.br
+    label: TabNet (interface web)
+  - kind: dump
+    url: https://datasus.saude.gov.br/transferencia-de-arquivos/
+    label: Microdados (DBC/DBF)
+relations:
+  - target: ibge-censo
+    kind: complements
+  - target: ans-tabnet
+    kind: complements
+  - target: ibge-sidra
+    kind: complements
+status: active
+featured: true
+tags: [sus, sim, sinasc, sih, mortalidade, natalidade]
+---
+
+O **TabNet** é a porta de entrada para todas as bases epidemiológicas e assistenciais do SUS.
+
+Os microdados estão em formato DBC (DBase comprimido) e podem ser baixados via FTP ou
+pelo `microdatasus` (R) e `pysus` (Python).

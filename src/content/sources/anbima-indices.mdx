@@ -1,0 +1,30 @@
+---
+name: ANBIMA Índices e Curvas
+shortName: ANBIMA
+description: Índices de renda fixa (IMA, IRF-M, IDA), curvas de juros, taxas indicativas de títulos públicos e fundos.
+publisher:
+  name: ANBIMA
+  type: private
+  url: https://www.anbima.com.br
+themes: [economia, empresas]
+formats: [web, dump]
+license: open
+updateFrequency: daily
+endpoints:
+  - kind: web
+    url: https://data.anbima.com.br
+  - kind: dump
+    url: https://www.anbima.com.br/pt_br/informar/estatisticas/
+relations:
+  - target: bcb-sgs
+    kind: complements
+  - target: b3-dados-publicos
+    kind: complements
+  - target: cvm-dados-abertos
+    kind: complements
+status: active
+tags: [renda-fixa, ima, curvas, ntn-b]
+---
+
+Os índices **IMA** da ANBIMA são o benchmark de mercado para títulos públicos federais. Curvas de
+juros indicativas (DI x pré, IPCA+) saem diariamente.

@@ -1,0 +1,270 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import LocalGraph from '@/components/graph/LocalGraph.tsx';
+import { withBase } from '@/lib/path';
+
+export async function getStaticPaths() {
+  const sources = await getCollection('sources');
+  return sources.map((source) => ({
+    params: { slug: source.id },
+    props: { source },
+  }));
+}
+
+interface Props {
+  source: CollectionEntry<'sources'>;
+}
+
+const { source } = Astro.props;
+const d = source.data;
+const { Content } = await render(source);
+
+const themes = await Promise.all(d.themes.map((t) => getEntry(t)));
+
+// Outgoing relations
+const outgoing = await Promise.all(
+  d.relations.map(async (r) => ({
+    kind: r.kind,
+    note: r.note,
+    target: await getEntry(r.target),
+  })),
+);
+
+// Incoming relations (other sources that reference this one)
+const allSources = await getCollection('sources');
+const incoming = allSources
+  .filter((s) => s.id !== source.id)
+  .flatMap((s) =>
+    s.data.relations
+      .filter((r) => r.target.id === source.id)
+      .map((r) => ({ kind: r.kind, note: r.note, target: s })),
+  );
+
+const RELATION_LABEL: Record<string, string> = {
+  derives_from: 'deriva de',
+  feeds: 'alimenta',
+  aggregates: 'agrega',
+  references: 'referencia',
+  complements: 'complementa',
+};
+
+const groupedRelations = (rels: typeof outgoing) => {
+  const map = new Map<string, typeof rels>();
+  for (const r of rels) {
+    if (!r.target) continue;
+    const arr = map.get(r.kind) ?? [];
+    arr.push(r);
+    map.set(r.kind, arr);
+  }
+  return map;
+};
+
+const outgoingGrouped = groupedRelations(outgoing);
+const incomingGrouped = groupedRelations(incoming as typeof outgoing);
+
+const publisherTone = d.publisher.type as 'public' | 'private' | 'mixed';
+---
+
+<BaseLayout title={`${d.name} · dataBRase`} description={d.description}>
+  <article>
+    <a href={withBase('/catalog')} class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 19-7-7 7-7" />
+        <path d="M19 12H5" />
+      </svg>
+      catálogo
+    </a>
+
+    <header class="mt-4 mb-10">
+      <div class="eyebrow mb-2">{d.publisher.name}</div>
+      <h1 class="font-serif text-4xl tracking-tight sm:text-5xl">
+        {d.name}
+      </h1>
+      <p class="mt-4 max-w-3xl text-lg text-[var(--color-fg-muted)]">
+        {d.description}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <Badge tone={publisherTone} uppercase size="md">
+          {publisherTone}
+        </Badge>
+        {d.formats.map((f) => (
+          <Badge tone="mono" size="md">{f}</Badge>
+        ))}
+        <Badge tone="default" size="md">{d.license}</Badge>
+        <Badge tone="default" size="md">{d.updateFrequency}</Badge>
+        {d.featured && (
+          <Badge tone="accent" size="md">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+            </svg>
+            destaque
+          </Badge>
+        )}
+      </div>
+    </header>
+
+    <div class="grid gap-12 lg:grid-cols-[1fr_280px]">
+      <div>
+        {d.endpoints.length > 0 && (
+          <section class="mb-10">
+            <h2 class="eyebrow mb-3">acesso</h2>
+            <ul class="divide-y divide-[var(--color-border)] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+              {d.endpoints.map((e) => (
+                <li class="flex items-center justify-between gap-4 px-4 py-3">
+                  <div class="min-w-0">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
+                      {e.kind}{e.auth !== 'none' && ` · ${e.auth}`}
+                    </div>
+                    <div class="mt-0.5 truncate text-sm text-[var(--color-fg)]">
+                      {e.label ?? e.url}
+                    </div>
+                  </div>
+                  <a
+                    href={e.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="shrink-0 rounded-md border border-[var(--color-border)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-fg-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  >
+                    abrir ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="space-y-8 lg:border-l lg:border-[var(--color-border)] lg:pl-8">
+        {(outgoingGrouped.size > 0 || incomingGrouped.size > 0) && (
+          <section>
+            <h2 class="eyebrow mb-3">grafo local</h2>
+            <LocalGraph centerId={source.id} height={220} client:only="react" />
+            <p class="mt-2 font-mono text-[10px] text-[var(--color-fg-subtle)]">
+              clique em um vizinho para navegar.
+            </p>
+          </section>
+        )}
+
+        <section>
+          <h2 class="eyebrow mb-3">temas</h2>
+          <ul class="space-y-1.5">
+            {themes.filter(Boolean).map((t) => (
+              <li>
+                <a
+                  href={withBase(`/themes/${t!.id}`)}
+                  class="inline-flex items-center gap-2 text-sm text-[var(--color-fg)] hover:text-[var(--color-accent)]"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full" style={`background:${t!.data.color}`}></span>
+                  {t!.data.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="eyebrow mb-3">metadata</h2>
+          <dl class="space-y-2 font-mono text-xs">
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">publisher</dt>
+              <dd class="text-[var(--color-fg)]">{d.publisher.name}</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">tipo</dt>
+              <dd class="text-[var(--color-fg)]">{publisherTone}</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">licença</dt>
+              <dd class="text-[var(--color-fg)]">{d.license}</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">frequência</dt>
+              <dd class="text-[var(--color-fg)]">{d.updateFrequency}</dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">cobertura</dt>
+              <dd class="text-[var(--color-fg)]">{d.coverage.geographic}</dd>
+            </div>
+            {d.coverage.temporal?.from && (
+              <div class="flex justify-between">
+                <dt class="text-[var(--color-fg-subtle)]">desde</dt>
+                <dd class="text-[var(--color-fg)]">{d.coverage.temporal.from}</dd>
+              </div>
+            )}
+            <div class="flex justify-between">
+              <dt class="text-[var(--color-fg-subtle)]">status</dt>
+              <dd class="text-[var(--color-fg)]">{d.status}</dd>
+            </div>
+          </dl>
+        </section>
+
+        {(outgoingGrouped.size > 0 || incomingGrouped.size > 0) && (
+          <section>
+            <h2 class="eyebrow mb-3">relações</h2>
+            <div class="space-y-4">
+              {[...outgoingGrouped.entries()].map(([kind, rels]) => (
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
+                    {RELATION_LABEL[kind] ?? kind}
+                  </div>
+                  <ul class="mt-1 space-y-1">
+                    {rels.map((r) => (
+                      <li>
+                        <a
+                          href={withBase(`/sources/${r.target!.id}`)}
+                          class="text-sm text-[var(--color-fg)] hover:text-[var(--color-accent)]"
+                        >
+                          {r.target!.data.shortName ?? r.target!.data.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {[...incomingGrouped.entries()].map(([kind, rels]) => (
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-subtle)]">
+                    referenciado por ({RELATION_LABEL[kind] ?? kind})
+                  </div>
+                  <ul class="mt-1 space-y-1">
+                    {rels.map((r) => (
+                      <li>
+                        <a
+                          href={withBase(`/sources/${r.target.id}`)}
+                          class="text-sm text-[var(--color-fg)] hover:text-[var(--color-accent)]"
+                        >
+                          {r.target.data.shortName ?? r.target.data.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {d.tags.length > 0 && (
+          <section>
+            <h2 class="eyebrow mb-3">tags</h2>
+            <div class="flex flex-wrap gap-1.5">
+              {d.tags.map((t) => (
+                <span class="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-fg-muted)]">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

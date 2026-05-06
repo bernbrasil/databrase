@@ -1,0 +1,30 @@
+---
+name: FIPE Índices e Tabelas
+shortName: FIPE
+description: Tabela FIPE de veículos, IPC-Fipe, índices de preços imobiliários e outros indicadores produzidos pela Fundação Instituto de Pesquisas Econômicas.
+publisher:
+  name: FIPE
+  type: private
+  url: https://www.fipe.org.br
+themes: [economia, empresas]
+formats: [web, api]
+license: open
+updateFrequency: monthly
+endpoints:
+  - kind: web
+    url: https://veiculos.fipe.org.br
+    label: Tabela FIPE Veículos
+  - kind: api
+    url: https://parallelum.com.br/fipe/api/v1/
+    label: API FIPE (terceiros)
+relations:
+  - target: ibge-sidra
+    kind: complements
+status: active
+tags: [veiculos, fipe, ipc, imobiliario]
+---
+
+A **Tabela FIPE** é a referência absoluta para preço de veículos usados no Brasil — base de
+seguros, financiamento e tributação (IPVA).
+
+Não há API oficial; comunidade mantém wrappers (parallelum, deividfortuna).

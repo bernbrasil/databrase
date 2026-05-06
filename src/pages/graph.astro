@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GraphView from '@/components/graph/GraphView.tsx';
+
+const themes = (await getCollection('themes')).sort((a, b) => a.data.order - b.data.order);
+const themeProps = themes.map((t) => ({ id: t.id, name: t.data.name, color: t.data.color }));
+---
+
+<BaseLayout title="Grafo · dataBRase" fullBleed>
+  <GraphView themes={themeProps} client:only="react" />
+</BaseLayout>

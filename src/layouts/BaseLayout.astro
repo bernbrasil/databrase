@@ -1,0 +1,40 @@
+---
+import '@/styles/global.css';
+import TopNav from '@/components/nav/TopNav.astro';
+import Footer from '@/components/nav/Footer.astro';
+import { withBase } from '@/lib/path';
+
+interface Props {
+  title?: string;
+  description?: string;
+  fullBleed?: boolean;
+}
+
+const {
+  title = 'dataBRase — atlas das bases de dados oficiais do Brasil',
+  description = 'Hub navegável que indexa as principais fontes de dados oficiais do Brasil, públicas e privadas, com catálogo buscável e visualização em grafo.',
+  fullBleed = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+  </head>
+  <body class="font-sans">
+    <TopNav />
+    <main class={fullBleed ? '' : 'mx-auto w-full max-w-6xl px-6 py-10 lg:px-8 lg:py-14'}>
+      <slot />
+    </main>
+    {!fullBleed && <Footer />}
+  </body>
+</html>
