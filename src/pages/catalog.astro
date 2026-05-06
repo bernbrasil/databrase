@@ -29,19 +29,19 @@ const counts = {
 ---
 
 <BaseLayout title="Catálogo · dataBRase">
-  <div class="mb-10">
+  <div class="mb-6 sm:mb-10">
     <div class="eyebrow mb-2">catálogo</div>
-    <h1 class="font-serif text-3xl tracking-tight sm:text-4xl">
+    <h1 class="font-serif text-2xl tracking-tight sm:text-3xl lg:text-4xl">
       Todas as fontes indexadas
     </h1>
-    <p class="mt-3 max-w-2xl text-[var(--color-fg-muted)]">
+    <p class="mt-3 max-w-2xl text-sm text-[var(--color-fg-muted)] sm:text-base">
       {sources.length} fontes oficiais brasileiras, organizadas por tema, formato e tipo de
       publicador. Use a busca ou os filtros para refinar.
     </p>
   </div>
 
-  <div class="grid gap-8 lg:grid-cols-[240px_1fr]">
-    <aside class="space-y-7">
+  <div class="grid gap-6 lg:grid-cols-[240px_1fr] lg:gap-8">
+    <aside class="lg:space-y-7">
       <div>
         <input
           id="search-input"
@@ -52,6 +52,28 @@ const counts = {
         />
       </div>
 
+      <button
+        id="filters-toggle"
+        type="button"
+        aria-controls="filters-panel"
+        aria-expanded="false"
+        class="mt-3 inline-flex w-full items-center justify-between rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-2 font-mono text-xs text-[var(--color-fg-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-fg)] lg:hidden"
+      >
+        <span class="inline-flex items-center gap-2">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M7 12h10" />
+            <path d="M10 18h4" />
+          </svg>
+          <span>filtros</span>
+          <span id="filters-active-count" class="hidden rounded-sm bg-[var(--color-accent-subtle)] px-1.5 text-[10px] text-[var(--color-accent)]">0</span>
+        </span>
+        <svg id="filters-toggle-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+
+      <div id="filters-panel" class="hidden space-y-7 pt-4 lg:block lg:space-y-7 lg:pt-0">
       <div>
         <h2 class="eyebrow mb-3">tema</h2>
         <ul class="space-y-1.5 text-sm">
@@ -130,6 +152,7 @@ const counts = {
         </svg>
         limpar filtros
       </button>
+      </div>
     </aside>
 
     <section>
@@ -138,7 +161,7 @@ const counts = {
           {sources.length} fontes
         </p>
       </div>
-      <div id="catalog-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div id="catalog-grid" class="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
         {sources.map((s) => (
           <article
             class="catalog-item"
@@ -166,6 +189,10 @@ const counts = {
   const items = Array.from(document.querySelectorAll<HTMLElement>('.catalog-item'));
   const count = document.getElementById('result-count');
   const empty = document.getElementById('empty-state');
+  const filtersToggle = document.getElementById('filters-toggle') as HTMLButtonElement | null;
+  const filtersPanel = document.getElementById('filters-panel');
+  const filtersToggleIcon = document.getElementById('filters-toggle-icon');
+  const activeCountBadge = document.getElementById('filters-active-count');
   const themeBtns = Array.from(
     document.querySelectorAll<HTMLButtonElement>('button[data-filter="theme"]'),
   );
@@ -213,7 +240,36 @@ const counts = {
     publisherBtns.forEach((b) => {
       b.dataset.active = activePublishers.has(b.dataset.value!) ? 'true' : 'false';
     });
+    refreshActiveBadge();
   }
+
+  function refreshActiveBadge() {
+    if (!activeCountBadge) return;
+    const n =
+      (activeTheme ? 1 : 0) +
+      activeFormats.size +
+      activePublishers.size;
+    if (n === 0) {
+      activeCountBadge.classList.add('hidden');
+    } else {
+      activeCountBadge.classList.remove('hidden');
+      activeCountBadge.textContent = String(n);
+    }
+  }
+
+  filtersToggle?.addEventListener('click', () => {
+    if (!filtersPanel) return;
+    const open = !filtersPanel.classList.contains('hidden');
+    if (open) {
+      filtersPanel.classList.add('hidden');
+      filtersToggle.setAttribute('aria-expanded', 'false');
+      filtersToggleIcon?.style.setProperty('transform', 'rotate(0deg)');
+    } else {
+      filtersPanel.classList.remove('hidden');
+      filtersToggle.setAttribute('aria-expanded', 'true');
+      filtersToggleIcon?.style.setProperty('transform', 'rotate(180deg)');
+    }
+  });
 
   function apply() {
     let visible = 0;
