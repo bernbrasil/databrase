@@ -16,7 +16,7 @@ const links = [
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]/80 backdrop-blur-xl">
-  <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6 lg:px-8">
+  <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a href={home} class="logo-link group flex items-center gap-2">
       <span class="logo-mark block h-6 w-6 overflow-hidden rounded-md bg-[var(--color-accent)]" aria-label="Brasil">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-full w-full">
@@ -29,13 +29,13 @@ const links = [
       </span>
     </a>
 
-    <nav class="flex items-center gap-1 text-sm">
+    <nav class="flex items-center gap-0.5 text-sm sm:gap-1">
       {links.map((l) => (
         <a
           href={withBase(l.href)}
           data-active={isActive(l.href) ? 'true' : 'false'}
           class:list={[
-            'nav-link rounded-md px-3 py-1.5 transition-colors',
+            'nav-link rounded-md px-2 py-1.5 transition-colors sm:px-3',
             isActive(l.href)
               ? 'text-[var(--color-fg)]'
               : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]',

@@ -19,21 +19,21 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
 <BaseLayout fullBleed>
   <section class="grid-bg relative overflow-hidden border-b border-[var(--color-border)]">
     <StarField />
-    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-20 pb-24 lg:px-8 lg:pt-28 lg:pb-32">
-      <div class="eyebrow mb-5 reveal" style="--reveal-delay:60ms">v0.1 · catálogo aberto</div>
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8 lg:pt-28 lg:pb-32">
+      <div class="eyebrow mb-4 reveal sm:mb-5" style="--reveal-delay:60ms">v0.1 · catálogo aberto</div>
 
-      <h1 class="max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl reveal" style="--reveal-delay:160ms">
+      <h1 class="max-w-3xl font-serif text-[2rem] leading-[1.08] tracking-tight sm:text-5xl sm:leading-[1.05] lg:text-6xl reveal" style="--reveal-delay:160ms">
         O atlas das bases de dados <span class="italic text-[var(--color-accent)] accent-underline">oficiais</span> do Brasil.
       </h1>
-      <p class="mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)] reveal" style="--reveal-delay:280ms">
+      <p class="mt-5 max-w-2xl text-base text-[var(--color-fg-muted)] sm:mt-6 sm:text-lg reveal" style="--reveal-delay:280ms">
         Um hub navegável que indexa as principais fontes de dados públicas e privadas do país —
         APIs, dumps, relatórios e portais — e mostra como elas se conectam.
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-3 reveal" style="--reveal-delay:380ms">
+      <div class="mt-7 flex flex-col items-stretch gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 reveal" style="--reveal-delay:380ms">
         <a
           href={withBase('/catalog')}
-          class="cta-primary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-black"
+          class="cta-primary inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-black sm:py-2"
         >
           Explorar catálogo
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -43,7 +43,7 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
         </a>
         <a
           href={withBase('/graph')}
-          class="cta-secondary inline-flex items-center gap-2 rounded-md border border-[var(--color-border-strong)] px-4 py-2 text-sm font-medium text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)]"
+          class="cta-secondary inline-flex items-center justify-center gap-2 rounded-md border border-[var(--color-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)] sm:py-2"
         >
           Ver grafo
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-fg-muted)]" aria-hidden="true">
@@ -56,28 +56,28 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
         </a>
       </div>
 
-      <dl class="mt-14 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+      <dl class="mt-10 grid grid-cols-3 gap-x-4 gap-y-5 sm:mt-14 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-6 lg:grid-cols-5">
         {[
-          { label: 'fontes indexadas', value: totalSources },
+          { label: 'fontes', value: totalSources },
           { label: 'públicas', value: totalPublic },
           { label: 'privadas', value: totalPrivate },
           { label: 'mistas', value: totalMixed },
-          { label: 'relações mapeadas', value: totalRelations },
+          { label: 'relações', value: totalRelations },
         ].map((s, i) => (
           <div class="reveal" style={`--reveal-delay:${500 + i * 70}ms`}>
             <dt class="eyebrow">{s.label}</dt>
-            <dd class="mt-1 font-serif text-3xl font-medium tabular-nums">{s.value}</dd>
+            <dd class="mt-1 font-serif text-2xl font-medium tabular-nums sm:text-3xl">{s.value}</dd>
           </div>
         ))}
       </dl>
     </div>
   </section>
 
-  <section class="mx-auto w-full max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
-    <div class="mb-8 flex items-end justify-between gap-4">
+  <section class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="mb-6 flex items-end justify-between gap-4 sm:mb-8">
       <div>
         <div class="eyebrow mb-2">em destaque</div>
-        <h2 class="font-serif text-2xl">Fontes para começar</h2>
+        <h2 class="font-serif text-xl sm:text-2xl">Fontes para começar</h2>
       </div>
       <a href={withBase('/catalog')} class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
         ver todas
@@ -89,7 +89,7 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
     </div>
 
     {featured.length > 0 ? (
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {featured.map((s) => <SourceCard source={s} />)}
       </div>
     ) : (
@@ -97,10 +97,10 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
     )}
   </section>
 
-  <section class="mx-auto w-full max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
-    <div class="mb-8">
+  <section class="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <div class="mb-6 sm:mb-8">
       <div class="eyebrow mb-2">temas</div>
-      <h2 class="font-serif text-2xl">Navegue por área</h2>
+      <h2 class="font-serif text-xl sm:text-2xl">Navegue por área</h2>
     </div>
     <div class="flex flex-wrap gap-2">
       {themes
