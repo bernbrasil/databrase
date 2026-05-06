@@ -102,3 +102,4 @@ Sempre rode `npm run check` antes de declarar uma mudança pronta. Para mudança
 8. **Ao adicionar uma fonte**, verifique se `themes` referenciados existem e se `relations.target` apontam para slugs válidos. Rode `npm run check` para validar.
 9. **Sem emojis** em código, commits, ou conteúdo, salvo pedido explícito.
 10. **Não pushar nem abrir PR sem confirmação do usuário.**
+11. **Limpe worktrees mergeadas.** Sessões do Claude Code criam worktrees em `.claude/worktrees/<slug>/` em branches `claude/<slug>`. Depois que o trabalho foi mergeado no `main`, remova com `git worktree remove .claude/worktrees/<slug>` e `git branch -d claude/<slug>` — não use `rm -rf`, porque o git mantém metadata em `.git/worktrees/` que precisa ser limpa junto. Use `git worktree list` para auditar o que ainda existe.
