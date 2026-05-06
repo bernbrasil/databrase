@@ -108,6 +108,7 @@ const sizeFor = (s: Star) => {
         stroke-dasharray="1.2 3"
         vector-effect="non-scaling-stroke"
         opacity="0.1"
+        style={`animation-delay:${(a * 137) % 9000}ms`}
       />
     ))}
   </g>
@@ -136,5 +137,17 @@ const sizeFor = (s: Star) => {
     height: 100%;
     pointer-events: none;
     z-index: 0;
+  }
+  .star-edges line {
+    animation: edge-drift 14s linear infinite;
+  }
+  @keyframes edge-drift {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -16; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .star-edges line {
+      animation: none;
+    }
   }
 </style>
