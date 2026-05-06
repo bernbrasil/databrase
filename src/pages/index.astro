@@ -20,20 +20,20 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
   <section class="grid-bg relative overflow-hidden border-b border-[var(--color-border)]">
     <StarField />
     <div class="relative z-10 mx-auto w-full max-w-6xl px-6 pt-20 pb-24 lg:px-8 lg:pt-28 lg:pb-32">
-      <div class="eyebrow mb-5">v0.1 · catálogo aberto</div>
+      <div class="eyebrow mb-5 reveal" style="--reveal-delay:60ms">v0.1 · catálogo aberto</div>
 
-      <h1 class="max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-        O atlas das bases de dados <span class="italic text-[var(--color-accent)]">oficiais</span> do Brasil.
+      <h1 class="max-w-3xl font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl reveal" style="--reveal-delay:160ms">
+        O atlas das bases de dados <span class="italic text-[var(--color-accent)] accent-underline">oficiais</span> do Brasil.
       </h1>
-      <p class="mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)]">
+      <p class="mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)] reveal" style="--reveal-delay:280ms">
         Um hub navegável que indexa as principais fontes de dados públicas e privadas do país —
         APIs, dumps, relatórios e portais — e mostra como elas se conectam.
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-3">
+      <div class="mt-9 flex flex-wrap items-center gap-3 reveal" style="--reveal-delay:380ms">
         <a
           href={withBase('/catalog')}
-          class="inline-flex items-center gap-2 rounded-md bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-[var(--color-accent-hover)]"
+          class="cta-primary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-black"
         >
           Explorar catálogo
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -43,7 +43,7 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
         </a>
         <a
           href={withBase('/graph')}
-          class="inline-flex items-center gap-2 rounded-md border border-[var(--color-border-strong)] px-4 py-2 text-sm font-medium text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-elevated)]"
+          class="cta-secondary inline-flex items-center gap-2 rounded-md border border-[var(--color-border-strong)] px-4 py-2 text-sm font-medium text-[var(--color-fg)] hover:bg-[var(--color-bg-elevated)]"
         >
           Ver grafo
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--color-fg-muted)]" aria-hidden="true">
@@ -63,8 +63,8 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
           { label: 'privadas', value: totalPrivate },
           { label: 'mistas', value: totalMixed },
           { label: 'relações mapeadas', value: totalRelations },
-        ].map((s) => (
-          <div>
+        ].map((s, i) => (
+          <div class="reveal" style={`--reveal-delay:${500 + i * 70}ms`}>
             <dt class="eyebrow">{s.label}</dt>
             <dd class="mt-1 font-serif text-3xl font-medium tabular-nums">{s.value}</dd>
           </div>
@@ -108,10 +108,11 @@ const totalRelations = sources.reduce((acc, s) => acc + s.data.relations.length,
         .map((t) => (
           <a
             href={withBase(`/themes/${t.id}`)}
-            class="group inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-sm transition-colors hover:border-[var(--color-border-strong)]"
+            class="theme-pill group inline-flex items-center gap-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-sm hover:border-[var(--color-border-strong)]"
+            style={`color:${t.data.color}`}
           >
             <span
-              class="h-1.5 w-1.5 rounded-full"
+              class="theme-dot h-1.5 w-1.5 rounded-full"
               style={`background:${t.data.color}`}
             ></span>
             <span class="text-[var(--color-fg)]">{t.data.name}</span>
