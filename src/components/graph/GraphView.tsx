@@ -187,7 +187,10 @@ export default function GraphView({ themes }: Props) {
   const [hoverLink, setHoverLink] = useState<GraphLink | null>(null);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const [selected, setSelected] = useState<GraphNode | null>(null);
-  const [size, setSize] = useState({ w: 800, h: 600 });
+  const [size, setSize] = useState<{ w: number; h: number }>(() => {
+    if (typeof window === "undefined") return { w: 800, h: 600 };
+    return { w: window.innerWidth, h: window.innerHeight - 56 };
+  });
   const [filtersCollapsed, setFiltersCollapsed] = useState(
     typeof window !== "undefined" ? window.innerWidth < 640 : false,
   );

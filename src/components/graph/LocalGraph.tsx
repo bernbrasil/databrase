@@ -80,7 +80,9 @@ interface Props {
 
 export default function LocalGraph({ centerId, height = 280 }: Props) {
   const [data, setData] = useState<GraphData | null>(null);
-  const [width, setWidth] = useState(600);
+  const [width, setWidth] = useState<number>(() =>
+    typeof window !== "undefined" ? window.innerWidth : 600,
+  );
   const [hoverLink, setHoverLink] = useState<GraphLink | null>(null);
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
