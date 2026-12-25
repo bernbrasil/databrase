@@ -10,7 +10,7 @@ Guia para agentes de IA (Claude Code, Codex, Cursor, etc.) trabalhando no **data
 - **Pagefind 1.x** para busca client-side, indexado no hook `astro:build:done`
 - **react-force-graph-2d** para visualização do grafo
 - **TypeScript** estrito; Zod via `astro:content`
-- Deploy: GitHub Pages em `https://bernbrasil.github.io/databrase` (`base: '/databrase'`)
+- Deploy: nenhum ativo; o workflow do GitHub Pages está desativado (`base: '/databrase'`)
 
 ## Roteamento (mapa do projeto)
 
@@ -94,7 +94,7 @@ Sempre rode `npm run check` antes de declarar uma mudança pronta. Para mudança
 
 1. **Atomic commits.** Um commit = uma mudança lógica auto-contida. Não misture "adicionar fonte X" com "refatorar SourceCard" no mesmo commit. Se uma mudança grande aparecer no caminho, faça-a num commit separado *antes* da feature, não junto.
 2. **Mensagem de commit no imperativo, em inglês**, formato `tipo: assunto` (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `content:`). Use `content:` para adicionar/editar sources ou themes. Corpo opcional explica o *porquê*, não o *o quê*.
-3. **Não commit sem rodar `npm run check`.** Schema quebrado = build quebrado no GitHub Pages.
+3. **Não commit sem rodar `npm run check`.** Schema quebrado = build quebrado.
 4. **Não hardcode o `base` path.** Sempre via helper ou `BASE_URL`.
 5. **Não introduza dependências sem necessidade clara.** O projeto é deliberadamente enxuto. Se adicionar pacote, justifique no corpo do commit.
 6. **Edite arquivos existentes em vez de criar novos** quando a mudança couber. Não crie documentação (`*.md`, READMEs) sem pedido explícito.

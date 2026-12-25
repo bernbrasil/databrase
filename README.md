@@ -2,8 +2,6 @@
 
 Diretório navegável de fontes de dados públicos brasileiros — catálogo, grafo de relações e busca.
 
-Live: https://bernbrasil.github.io/databrase
-
 ## Stack
 
 - [Astro 5](https://astro.build/) (SSG) com MDX, React e sitemap
@@ -53,4 +51,6 @@ Convenções, regras para agentes de IA e onde mexer para cada tipo de mudança 
 
 ## Deploy
 
-GitHub Pages em `https://bernbrasil.github.io/databrase` (`base: '/databrase'`). Nunca hardcode o base path — use o helper de `src/lib/path.ts` ou `import.meta.env.BASE_URL`.
+O site não está publicado. O workflow de deploy para o GitHub Pages está desativado no repositório.
+
+O `base` do Astro é `/databrase`. Nunca hardcode o base path — use o helper de `src/lib/path.ts` ou `import.meta.env.BASE_URL`.
