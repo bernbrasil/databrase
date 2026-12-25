@@ -464,15 +464,13 @@ export default function GraphView({ themes }: Props) {
           className={`rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/95 backdrop-blur-md transition-[width] ${
             filtersCollapsed
               ? "w-auto p-2"
-              : "w-[min(16rem,calc(100vw-1.5rem))] p-3 sm:p-4"
+              : "w-[min(16rem,calc(100vw-1.5rem))] p-2"
           }`}
         >
           <div
             className={`flex items-center justify-between ${filtersCollapsed ? "" : "mb-3"}`}
           >
-            <div className="eyebrow">
-              {filtersCollapsed ? "filtros" : "filtrar por tema"}
-            </div>
+            <div className="eyebrow">Filtros</div>
             <button
               onClick={() => setFiltersCollapsed((v) => !v)}
               aria-label={
@@ -573,7 +571,7 @@ export default function GraphView({ themes }: Props) {
           className={`rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)]/95 backdrop-blur-md transition-[width] ${
             simCollapsed
               ? "w-auto p-2"
-              : "w-[min(16rem,calc(100vw-1.5rem))] p-3 sm:p-4"
+              : "w-[min(16rem,calc(100vw-1.5rem))] p-2"
           }`}
         >
           <div
